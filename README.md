@@ -1,16 +1,30 @@
-# React + Vite
+# React Todo Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive, and interactive Todo application built with **React** and **Tailwind CSS**. Designed with modern state management practices, custom confirmation modals, and robust input validation.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add Tasks:** Easily add new tasks with automatic whitespace trimming and case-insensitive duplicate prevention.
+- **Edit Tasks:** Update existing tasks seamlessly through a dedicated edit modal without losing task metadata or triggering false duplicate warnings.
+- **Complete / Toggle Tasks:** Mark tasks as completed with instant visual feedback (strikethrough styling).
+- **Delete Confirmation Modal:** Custom Tailwind-styled confirmation modal to prevent accidental task deletions.
+- **Persistent Storage:** Automatically saves and syncs your task list with `localStorage`.
+- **Responsive Design:** Styled with Tailwind CSS for a smooth experience across mobile and desktop screens.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React (Hooks: `useState`, `useEffect`)
+- **Styling:** Tailwind CSS
+- **Storage:** Browser `localStorage`
 
-## Expanding the ESLint configuration
+## Key Implementation Highlights
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Immutable State Updates:** Strictly follows to React's immutability rules using `.filter()`,`.map()`, `.toSpliced()`, and the spread operator (`...`) to ensure reliable UI re-renders without mutating state directly.
+- **Smart Validation Logic:** Separates add and edit validation flows, utilizing index-based self-collision checks so users can update tasks without colliding with their own previous titles.
+
+## Usage
+
+1. **Adding a Todo:** Type your task into the input field and press Enter or click the Add button. Empty inputs and exact duplicates are automatically blocked.
+2. **Completing a Todo:** Click the complete/check action on any task to toggle its status.
+3. **Editing a Todo:** Click the edit icon to open the edit modal, modify the text, and save your changes.
+4. **Deleting a Todo:** Click the delete icon and confirm your choice in the popup modal to permanently remove the task.
